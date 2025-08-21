@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid-2">
+  <div class="panel">
+    <h2>Update Settings</h2>
+    <form method="POST">
+      {{ sform.hidden_tag() }}
+      <label>{{ sform.email.label }} {{ sform.email(class_='input') }}</label>
+      <label>{{ sform.phone.label }} {{ sform.phone(class_='input') }}</label>
+      {{ sform.submit_save(class_='btn') }}
+    </form>
+  </div>
+
+  <div class="panel danger">
+    <h2>Delete Account</h2>
+    <p>This will permanently remove your account and all your requests.</p>
+    <form method="POST">
+      {{ dform.hidden_tag() }}
+      {{ dform.submit_delete(class_='btn danger', onclick='return confirm("Delete your account? This cannot be undone.")') }}
+    </form>
+  </div>
+</div>
+{% endblock %}

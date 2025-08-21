@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="panel">
+  <h2>Request Pickup</h2>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <label>{{ form.address.label }} {{ form.address(class_='input', rows=3) }}</label>
+    <label>{{ form.pickup_date.label }} {{ form.pickup_date(class_='input', type='date') }}</label>
+    <label>{{ form.time_slot.label }} {{ form.time_slot(class_='input') }}</label>
+    <label>{{ form.waste_type.label }} {{ form.waste_type(class_='input') }}</label>
+    <label>{{ form.notes.label }} {{ form.notes(class_='input', rows=3) }}</label>
+    {{ form.submit(class_='btn') }}
+  </form>
+</div>
+{% endblock %}

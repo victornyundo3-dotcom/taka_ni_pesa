@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb">Welcome, {{ current_user.username }} 👋</h2>
+<div class="panel">
+  <div class="panel-header">
+    <h3>Your Pickup Requests</h3>
+    <a class="btn" href="{{ url_for('request_pickup') }}">+ New Request</a>
+  </div>
+  {% if my_requests %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th><th>Date</th><th>Time</th><th>Type</th><th>Status</th><th>Address</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in my_requests %}
+        <tr>
+          <td>#{{ r.id }}</td>
+          <td>{{ r.pickup_date }}</td>
+          <td>{{ r.time_slot }}</td>
+          <td>{{ r.waste_type }}</td>
+          <td><span class="badge {{ r.status|lower }}">{{ r.status }}</span></td>
+          <td class="truncate" title="{{ r.address }}">{{ r.address }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No requests yet. Create your first one!</p>
+  {% endif %}
+</div>
+{% endblock %}

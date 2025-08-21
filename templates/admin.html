@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb">Admin Dashboard 🛠️</h2>
+<div class="stats">
+  <div class="stat"><div class="num">{{ total_users }}</div><div class="label">Users</div></div>
+  <div class="stat"><div class="num">{{ total_requests }}</div><div class="label">Total Requests</div></div>
+  <div class="stat"><div class="num">{{ pending }}</div><div class="label">Pending</div></div>
+</div>
+
+<div class="panel">
+  <div class="panel-header"><h3>Recent Pickup Requests</h3></div>
+  {% if recent %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th><th>User</th><th>Email</th><th>Phone</th>
+        <th>Date</th><th>Time</th><th>Type</th><th>Status</th><th>Address</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in recent %}
+      <tr>
+        <td>#{{ r.id }}</td>
+        <td>{{ r.user.username }}</td>
+        <td>{{ r.user.email }}</td>
+        <td>{{ r.user.phone }}</td>
+        <td>{{ r.pickup_date }}</td>
+        <td>{{ r.time_slot }}</td>
+        <td>{{ r.waste_type }}</td>
+        <td><span class="badge {{ r.status|lower }}">{{ r.status }}</span></td>
+        <td class="truncate" title="{{ r.address }}">{{ r.address }}</td>
+        <td>
+          <form method="POST" action="{{ url_for('admin_update_status', request_id=r.id) }}" style="display:inline">
+            {{ empty_form.hidden_tag() }}
+            <input type="hidden" name="status" value="Accepted">
+            <button class="btn small">Accept</button>
+          </form>
+          <form method="POST" action="{{ url_for('admin_update_status', request_id=r.id) }}" style="display:inline">
+            {{ empty_form.hidden_tag() }}
+            <input type="hidden" name="status" value="Completed">
+            <button class="btn small">Complete</button>
+          </form>
+          <form method="POST" action="{{ url_for('admin_update_status', request_id=r.id) }}" style="display:inline">
+            {{ empty_form.hidden_tag() }}
+            <input type="hidden" name="status" value="Rejected">
+            <button class="btn small danger">Reject</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p>No requests yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

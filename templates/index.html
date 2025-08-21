@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Turn Taka into <span class="highlight">Pesa</span> 💚</h1>
+    <p>Fast, friendly garbage pickups across your neighborhood. Keep it clean, keep it green!</p>
+    <div class="cta">
+      <a class="btn big" href="{{ url_for('request_pickup') if current_user.is_authenticated else url_for('register') }}">
+        {% if current_user.is_authenticated %}Request a Pickup{% else %}Get Started{% endif %}
+      </a>
+      <a class="btn alt" href="{{ url_for('login') }}">Admin / User Login</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="{{ url_for('static', filename='img/hero.png') }}" alt="cheerful city">
+  </div>
+</section>
+
+<section class="features">
+  <div class="card">
+    <h3>🌍 Eco‑Friendly</h3>
+    <p>We sort and recycle wherever possible to reduce landfill impact.</p>
+  </div>
+  <div class="card">
+    <h3>⚡ Super Fast</h3>
+    <p>Book this morning, picked up by evening. Simple as that.</p>
+  </div>
+  <div class="card">
+    <h3>💬 Transparent</h3>
+    <p>Track your requests and status right from your dashboard.</p>
+  </div>
+</section>
+
+<section class="cta-wide">
+  <h2>Ready to sparkle your street?</h2>
+  <a class="btn big" href="{{ url_for('register') }}">Create a free account</a>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="panel">
+  <h2>Login</h2>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <label>{{ form.username.label }} {{ form.username(class_='input') }}</label>
+    <label>{{ form.password.label }} {{ form.password(class_='input') }}</label>
+    <label class="check">{{ form.remember() }} Remember me</label>
+    {{ form.submit(class_='btn') }}
+  </form>
+  <p>No account? <a href="{{ url_for('register') }}">Register here</a>.</p>
+</div>
+{% endblock %}
